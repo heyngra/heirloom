@@ -2,6 +2,8 @@
 <h1>Heirloom</h1>
 Heirloom is a "game engine" made to work inside Minecraft's Server List. 
 
+> [!NOTE]
+> This project has been made for a YouTube video, however I don't have large plans on actievely maintaining it. I'm willing to merge PRs or fix some small issues, but don't expect me to fully dedicate myself to this project. Forking is very appreciated!
 <h2>Why?</h2>
 I think this idea sounds like a banger, and implementing it to a real life is a must. Also, it felt like a cool practice for looking how Minecraft protocol works
 <h2>Usage</h2>

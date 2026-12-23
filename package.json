@@ -7,6 +7,9 @@
   "scripts": {
     "dev": "NODE_ENV=development bun --watch server/main.ts",
     "start": "bun server/main.ts",
+    "build": "bun scripts/build.ts",
+    "build:all": "bun scripts/build.ts all",
+    "smoke": "bun scripts/smoke.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },

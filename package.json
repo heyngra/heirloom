@@ -5,6 +5,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "dev": "NODE_ENV=development bun --watch server/main.ts",
+    "start": "bun server/main.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },

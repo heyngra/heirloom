@@ -1,0 +1,8 @@
+Heirloom is not made by or connected with Mojang or Microsoft.
+
+The MIT licence in LICENSE covers Heirloom's own code. It does not cover these files:
+
+- editor/dirt.png is Minecraft's dirt texture. It belongs to Mojang, and Heirloom gives no licence for it.
+- The fonts in editor/fonts have their own licences, listed in editor/fonts/CREDITS.txt.
+
+The program contains the Bun runtime. Its licences are listed at https://bun.com/docs/project/license

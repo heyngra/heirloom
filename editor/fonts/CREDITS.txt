@@ -1,0 +1,2 @@
+- plex-sans.woff2 is IBM Plex Sans, Latin letters only. Copyright IBM Corp, SIL Open Font License 1.1, see OFL.txt.
+- minecraftia.woff2 is Minecraftia 2.0 by Andrew Tyler (http://andrewtyler.net), Latin letters only. Creative Commons Attribution-ShareAlike. Changed: the letters now stand on the baseline, and the line metrics match, so the text sits in the middle of its line.

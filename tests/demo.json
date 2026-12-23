@@ -1,0 +1,1297 @@
+{
+  "titlePicture": "picture",
+  "starts": {
+    "variants": [
+      {
+        "when": {
+          "trollBeaten": {
+            "min": 1
+          }
+        },
+        "places": [
+          {
+            "scene": "greywood",
+            "upbringing": "grew up in Greywood, across the bridge"
+          },
+          {
+            "scene": "outside",
+            "upbringing": "grew up near the old mill"
+          }
+        ]
+      },
+      {
+        "when": {
+          "trollKilledParent": {
+            "min": 1
+          }
+        },
+        "places": [
+          {
+            "scene": "camp",
+            "upbringing": "grew up in a camp by the bridge"
+          }
+        ]
+      }
+    ],
+    "otherwise": {
+      "places": [
+        {
+          "scene": "outside",
+          "upbringing": "grew up near the old mill"
+        }
+      ]
+    }
+  },
+  "scenes": {
+    "outside": {
+      "name": "The Old Mill",
+      "summary": "It has had no miller for thirty years.",
+      "description": "It has had no miller for thirty years. Tonight there is a light in the window, and the sails turn without wind.",
+      "icon": "scene",
+      "choices": [
+        {
+          "id": "knock",
+          "variants": [
+            {
+              "when": {
+                "doorOpen": {
+                  "min": 1
+                }
+              },
+              "title": "Go inside",
+              "detail": "The door is open.",
+              "icon": "1",
+              "result": "You step over the threshold.",
+              "goTo": "inside"
+            },
+            {
+              "when": {
+                "knock": {
+                  "min": 2
+                }
+              },
+              "title": "Knock a third time",
+              "detail": "Something breathes behind the door.",
+              "icon": "1",
+              "result": "The bolt slides back.\n\n\"Three knocks,\" says the woman. \"Somebody raised you well. Come in.\"",
+              "set": {
+                "doorOpen": 1
+              },
+              "goTo": "inside",
+              "memory": "You knocked three times at the mill."
+            },
+            {
+              "when": {
+                "knock": {
+                  "min": 1
+                }
+              },
+              "title": "Knock again",
+              "detail": "The humming has stopped.",
+              "icon": "1",
+              "result": "\"Still closed.\"\n\nThe voice is lower now, right by the keyhole."
+            }
+          ],
+          "otherwise": {
+            "title": "Knock on the door",
+            "detail": "Someone inside is humming.",
+            "icon": "1",
+            "result": "The humming stops.\n\n\"We are closed,\" says a voice, very close to the door."
+          }
+        },
+        {
+          "id": "window",
+          "variants": [
+            {
+              "when": {
+                "window": {
+                  "min": 2
+                }
+              },
+              "title": "Look once more",
+              "detail": "The candle is out.",
+              "icon": "2",
+              "result": "You see your own reflection. *It blinks after you do.*"
+            },
+            {
+              "when": {
+                "window": {
+                  "min": 1
+                }
+              },
+              "title": "Look again",
+              "detail": "She may have moved.",
+              "icon": "2",
+              "result": "She is standing at the glass, looking at you.\n\nThe candle goes out.",
+              "memory": "The woman in the mill has seen your face."
+            }
+          ],
+          "otherwise": {
+            "title": "Look through the window",
+            "detail": "Stay out of sight.",
+            "icon": "2",
+            "result": "A woman is grinding flour by candlelight.\n\n*There is no grain in the millstone.*"
+          }
+        },
+        {
+          "id": "lock",
+          "variants": [
+            {
+              "when": {
+                "lockBroken": {
+                  "min": 1
+                },
+                "generation": {
+                  "min": 2
+                }
+              },
+              "title": "Mend the lock",
+              "detail": "An old family debt. Costs 1 year.",
+              "icon": "3",
+              "years": 1,
+              "result": "It takes most of a winter to learn how. It holds.\n\n\"Your parent said you would,\" says Nell.",
+              "set": {
+                "lockBroken": 0
+              },
+              "memory": "You mended the lock your parent broke."
+            },
+            {
+              "when": {
+                "lockBroken": {
+                  "min": 1
+                }
+              },
+              "title": "Mend the lock",
+              "detail": "You broke it. Costs 1 year.",
+              "icon": "3",
+              "years": 1,
+              "result": "It takes most of a winter to learn how. It holds.",
+              "set": {
+                "lockBroken": 0
+              },
+              "memory": "You mended the lock you broke."
+            },
+            {
+              "when": {
+                "doorOpen": {
+                  "min": 1
+                }
+              },
+              "title": "Study the lock",
+              "detail": "It looks very new.",
+              "icon": "3",
+              "result": "The lock is new. The scratches around it are *on the inside*."
+            }
+          ],
+          "otherwise": {
+            "title": "Force the lock",
+            "detail": "Costs 2 years.",
+            "hover": "The lock looks solid. You would get in, and your shoulder would never be the same.",
+            "icon": "3",
+            "years": 2,
+            "result": "The lock gives. So does your shoulder.\n\nThe woman does not look up. \"You could have knocked.\"",
+            "set": {
+              "doorOpen": 1,
+              "lockBroken": 1
+            },
+            "goTo": "inside",
+            "memory": "You broke into the mill."
+          }
+        },
+        {
+          "id": "riverPath",
+          "variants": [
+            {
+              "when": {
+                "wolfBeaten": {
+                  "min": 1
+                },
+                "trollBeaten": {
+                  "max": 0
+                },
+                "trollKilledParent": {
+                  "min": 1
+                }
+              },
+              "title": "Take the river path",
+              "detail": "Your parent never came back from it.",
+              "icon": "4",
+              "result": "You walk the way your parent walked, until the bridge comes out of the fog.",
+              "goTo": "bridge"
+            },
+            {
+              "when": {
+                "wolfBeaten": {
+                  "min": 1
+                }
+              },
+              "title": "Take the river path",
+              "detail": "Toward the toll bridge.",
+              "icon": "4",
+              "result": "You follow the river until the bridge comes out of the fog.",
+              "goTo": "bridge"
+            }
+          ],
+          "otherwise": {
+            "title": "Take the river path",
+            "detail": "Something grey moves in the fog.",
+            "icon": "4",
+            "result": "You are not alone on the path.",
+            "fight": "wolf"
+          }
+        }
+      ]
+    },
+    "inside": {
+      "name": "Inside the Mill",
+      "summary": "A woman works by candlelight.",
+      "description": "Grey flour covers everything except her footprints. There are none.",
+      "icon": "scene",
+      "choices": [
+        {
+          "id": "talk",
+          "variants": [
+            {
+              "when": {
+                "generation": {
+                  "min": 2
+                },
+                "talk": {
+                  "min": 1
+                },
+                "metHeir": {
+                  "max": 0
+                }
+              },
+              "title": "Greet Nell",
+              "detail": "She seems to know your face.",
+              "icon": "1",
+              "result": "\"You have your parent's chin,\" Nell says. \"And the same muddy boots.\"",
+              "set": {
+                "metHeir": 1
+              },
+              "memory": "Nell remembers your family."
+            },
+            {
+              "when": {
+                "millerKey": {
+                  "min": 1
+                }
+              },
+              "title": "Ask about the key",
+              "detail": "It is very small.",
+              "icon": "1",
+              "result": "\"The toll box, at the bridge,\" Nell says. \"He was only going to pay the toll.\""
+            },
+            {
+              "when": {
+                "talk": {
+                  "min": 1
+                }
+              },
+              "title": "Ask about the miller",
+              "detail": "Nell keeps looking at the door.",
+              "icon": "1",
+              "result": "\"My father went to the bridge thirty years ago. He left this behind.\"",
+              "set": {
+                "millerKey": 1
+              },
+              "memory": "Nell gave you her father's key."
+            }
+          ],
+          "otherwise": {
+            "title": "Ask who she is",
+            "detail": "She has not stopped working.",
+            "icon": "1",
+            "result": "\"Nell. I am the miller's daughter.\"\n\nShe looks no older than you.",
+            "memory": "You met Nell, the miller's daughter."
+          }
+        },
+        {
+          "id": "grind",
+          "variants": [],
+          "otherwise": {
+            "title": "Help her grind",
+            "detail": "Costs 5 years.",
+            "hover": "The stone turns easily. It would be easy to lose track of time here.",
+            "icon": "2",
+            "years": 5,
+            "result": "You push the stone until she says stop.\n\nOutside, *the trees are taller*.",
+            "memory": "You lost five years at the millstone."
+          }
+        },
+        {
+          "id": "candle",
+          "variants": [
+            {
+              "when": {
+                "lantern": {
+                  "min": 1
+                }
+              },
+              "title": "Look at the candle",
+              "detail": "It is still burning.",
+              "icon": "3",
+              "result": "The flame leans toward the river."
+            },
+            {
+              "when": {
+                "candle": {
+                  "min": 2
+                }
+              },
+              "title": "Offer to look for him",
+              "detail": "Nell reaches for a lantern.",
+              "icon": "3",
+              "result": "\"Then take this,\" says Nell. \"Things on the river path do not like fire.\"",
+              "set": {
+                "lantern": 1
+              },
+              "memory": "Nell gave you a lantern."
+            },
+            {
+              "when": {
+                "candle": {
+                  "min": 1
+                }
+              },
+              "title": "Blow it out again",
+              "detail": "She is watching you now.",
+              "icon": "3",
+              "result": "\"Please don't,\" says Nell. \"It is how he will find his way back.\""
+            }
+          ],
+          "otherwise": {
+            "title": "Blow out the candle",
+            "detail": "It has not burned down at all.",
+            "icon": "3",
+            "result": "The room goes dark.\n\n*The candle lights itself.*"
+          }
+        },
+        {
+          "id": "leaveMill",
+          "variants": [],
+          "otherwise": {
+            "title": "Go outside",
+            "detail": "Back to the cold.",
+            "icon": "4",
+            "result": "The door swings shut behind you.",
+            "goTo": "outside"
+          }
+        }
+      ]
+    },
+    "bridge": {
+      "name": "The Toll Bridge",
+      "summary": "Someone is buried beside it.",
+      "description": "The bridge is wide, low and covered in moss. A toll box hangs from the post. There is a grave next to it.",
+      "icon": "scene",
+      "choices": [
+        {
+          "id": "grave",
+          "variants": [
+            {
+              "when": {
+                "grave": {
+                  "min": 1
+                }
+              },
+              "title": "Clear the weeds",
+              "detail": "Nobody else has.",
+              "icon": "1",
+              "result": "Under the weeds there is a second line:\n\n\"Do not offer it coins.\"",
+              "memory": "Edda's grave says: do not offer it coins."
+            }
+          ],
+          "otherwise": {
+            "title": "Read the grave",
+            "detail": "The stone is overgrown.",
+            "icon": "1",
+            "result": "\"Edda, aged 61. She paid the toll.\""
+          }
+        },
+        {
+          "id": "tollBox",
+          "variants": [
+            {
+              "when": {
+                "trollBeaten": {
+                  "min": 1
+                }
+              },
+              "title": "Look in the toll box",
+              "detail": "It has been left open.",
+              "icon": "2",
+              "result": "It is empty."
+            },
+            {
+              "when": {
+                "millerRing": {
+                  "min": 1
+                }
+              },
+              "title": "Offer the miller's ring",
+              "detail": "The bridge is listening.",
+              "icon": "2",
+              "result": "A hand as wide as a door takes the ring with great care.\n\n\"PAID,\" says the bridge. Your family will never pay the toll again.",
+              "set": {
+                "millerRing": 0,
+                "trollBeaten": 1
+              },
+              "memory": "The troll let you pass."
+            },
+            {
+              "when": {
+                "millerKey": {
+                  "min": 1
+                }
+              },
+              "title": "Unlock the toll box",
+              "detail": "The miller's key might fit.",
+              "icon": "2",
+              "result": "Thirty years of rainwater pour out, and then a ring.",
+              "set": {
+                "millerRing": 1
+              },
+              "memory": "You found the miller's ring in the toll box."
+            }
+          ],
+          "otherwise": {
+            "title": "Open the toll box",
+            "detail": "It has a tiny lock.",
+            "icon": "2",
+            "result": "It is locked. You need *a very small key*."
+          }
+        },
+        {
+          "id": "cross",
+          "variants": [
+            {
+              "when": {
+                "trollBeaten": {
+                  "min": 1
+                }
+              },
+              "title": "Cross the bridge",
+              "detail": "It knows your family now.",
+              "icon": "3",
+              "result": "The planks rise a little to meet your feet.",
+              "goTo": "greywood"
+            },
+            {
+              "when": {
+                "trollKilledParent": {
+                  "min": 1
+                }
+              },
+              "title": "Face the troll",
+              "detail": "It killed your parent. A hard fight.",
+              "hover": "The moss on the planks rises and falls, slowly, like breathing. This time you know why.",
+              "icon": "3",
+              "result": "The bridge stands up. \"I KNOW THAT SWORD,\" it says.",
+              "fight": "troll"
+            }
+          ],
+          "otherwise": {
+            "title": "Cross the bridge",
+            "detail": "It is breathing. This looks dangerous.",
+            "hover": "The moss on the planks rises and falls, slowly, like breathing.",
+            "icon": "3",
+            "result": "The bridge stands up.",
+            "fight": "troll"
+          }
+        },
+        {
+          "id": "leaveBridge",
+          "variants": [],
+          "otherwise": {
+            "title": "Go back to the mill",
+            "detail": "The light is still on.",
+            "icon": "4",
+            "result": "You walk back upriver.",
+            "goTo": "outside"
+          }
+        }
+      ]
+    },
+    "camp": {
+      "name": "Camp by the Bridge",
+      "summary": "You grew up in sight of the bridge.",
+      "description": "Two tents and a fire that never quite goes out. From here you can see the bridge, and it can see you.",
+      "icon": "scene",
+      "choices": [
+        {
+          "id": "campFire",
+          "variants": [
+            {
+              "when": {
+                "campFire": {
+                  "min": 1
+                }
+              },
+              "title": "Sit by the fire again",
+              "detail": "The old ferryman is still talking.",
+              "icon": "1",
+              "result": "\"It always shows you what it will do,\" says the ferryman. \"Your parent looked at the club. *Look at its feet.*\"",
+              "memory": "The ferryman says: look at its feet."
+            }
+          ],
+          "otherwise": {
+            "title": "Sit by the fire",
+            "detail": "The old ferryman makes room.",
+            "icon": "1",
+            "result": "\"You have the same walk,\" says the ferryman, and then nothing for a long time."
+          }
+        },
+        {
+          "id": "campPack",
+          "variants": [
+            {
+              "when": {
+                "lantern": {
+                  "max": 0
+                }
+              },
+              "title": "Open your parent's pack",
+              "detail": "Nobody has touched it.",
+              "icon": "2",
+              "result": "A coil of rope, a dry crust, and a lantern that still has oil in it.",
+              "set": {
+                "lantern": 1
+              },
+              "memory": "You found a lantern in your parent's pack."
+            }
+          ],
+          "otherwise": {
+            "title": "Look through your parent's pack",
+            "detail": "It still smells of the mill.",
+            "icon": "2",
+            "result": "At the bottom is a drawing of a bridge. *It has eyes.*"
+          }
+        },
+        {
+          "id": "campToBridge",
+          "variants": [],
+          "otherwise": {
+            "title": "Walk to the bridge",
+            "detail": "It has been waiting.",
+            "icon": "3",
+            "result": "It takes four minutes. It always felt further.",
+            "goTo": "bridge"
+          }
+        },
+        {
+          "id": "campToMill",
+          "variants": [],
+          "otherwise": {
+            "title": "Take the path to the mill",
+            "detail": "The wolf is long gone.",
+            "icon": "4",
+            "result": "You follow the river up to the mill.",
+            "goTo": "outside"
+          }
+        }
+      ]
+    },
+    "greywood": {
+      "name": "Greywood",
+      "summary": "The first houses past the bridge.",
+      "description": "Six houses under very old trees. People here speak your family name carefully.",
+      "icon": "scene",
+      "choices": [
+        {
+          "id": "greywoodDoor",
+          "variants": [],
+          "otherwise": {
+            "title": "Knock on the nearest door",
+            "detail": "The curtains just moved.",
+            "icon": "1",
+            "result": "\"You are the one from the bridge,\" says a voice. \"We thought you would be *taller*.\""
+          }
+        },
+        {
+          "id": "greywoodWell",
+          "variants": [],
+          "otherwise": {
+            "title": "Look into the well",
+            "detail": "It is covered with planks.",
+            "icon": "2",
+            "result": "Far down, someone is humming. *It is the same tune as in the mill.*",
+            "memory": "Someone hums in the well at Greywood."
+          }
+        },
+        {
+          "id": "greywoodPath",
+          "variants": [],
+          "otherwise": {
+            "title": "Walk into the trees",
+            "detail": "The path is not on any map.",
+            "icon": "3",
+            "result": "This is the end of the demo."
+          }
+        },
+        {
+          "id": "greywoodToBridge",
+          "variants": [],
+          "otherwise": {
+            "title": "Go back to the bridge",
+            "detail": "It hums when you get close.",
+            "icon": "4",
+            "result": "You walk back to the river.",
+            "goTo": "bridge"
+          }
+        }
+      ]
+    }
+  },
+  "items": {
+    "millerKey": "Miller's key",
+    "millerRing": "Miller's ring",
+    "lantern": "Lantern"
+  },
+  "enemies": {
+    "wolf": {
+      "name": "Grey Wolf",
+      "description": "It is thin, old and alone. It would rather eat something that does not fight back.",
+      "icon": "scene",
+      "health": 14,
+      "answers": {
+        "avoid": {
+          "variants": [],
+          "otherwise": {
+            "title": "Step aside",
+            "detail": "Let it stumble past you.",
+            "icon": "1",
+            "success": {
+              "result": "It lands where you were and slides in the mud.",
+              "staggers": true
+            },
+            "roll": {
+              "needs": 7,
+              "failure": {
+                "result": "You step the wrong way.",
+                "takes": 1
+              }
+            }
+          }
+        },
+        "strike": {
+          "variants": [],
+          "otherwise": {
+            "title": "Swing at it",
+            "detail": "A plain, honest swing.",
+            "icon": "2",
+            "success": {
+              "result": "You catch it on the shoulder.",
+              "deals": 4
+            },
+            "roll": {
+              "needs": 7,
+              "failure": {
+                "result": "It ducks under your swing.",
+                "takes": 1
+              }
+            }
+          }
+        },
+        "trick": {
+          "variants": [
+            {
+              "when": {
+                "lantern": {
+                  "min": 1
+                }
+              },
+              "once": "lantern",
+              "title": "Swing the lantern",
+              "detail": "Works once. Wolves hate fire.",
+              "icon": "3",
+              "success": {
+                "result": "Sparks fly into its fur, and it yelps.",
+                "deals": 6
+              },
+              "roll": {
+                "needs": 4,
+                "failure": {
+                  "result": "The flame gutters at the wrong moment.",
+                  "takes": 0.5
+                }
+              }
+            }
+          ],
+          "otherwise": {
+            "title": "Shout and wave your arms",
+            "detail": "Look bigger than you are.",
+            "icon": "3",
+            "success": {
+              "result": "It backs off, and trips over a root.",
+              "deals": 2
+            },
+            "roll": {
+              "needs": 5,
+              "failure": {
+                "result": "It is not impressed.",
+                "takes": 0.5
+              }
+            }
+          }
+        },
+        "leave": {
+          "variants": [],
+          "otherwise": {
+            "title": "Run for it",
+            "detail": "It leaves a scar. Costs 2 years.",
+            "hover": "You will get away, but not in one piece.",
+            "icon": "4",
+            "success": {
+              "result": "You run until your lungs burn. The scar never fades.",
+              "ends": "leave",
+              "years": 2,
+              "memory": "You ran from a fight."
+            }
+          }
+        }
+      },
+      "tells": [
+        {
+          "id": "leap",
+          "text": "It crouches, ready to leap.",
+          "damage": 3,
+          "hit": "It knocks you flat."
+        },
+        {
+          "id": "ankles",
+          "text": "It circles low, eyeing your ankles.",
+          "damage": 2,
+          "hit": "Its teeth close on your boot.",
+          "answers": {
+            "avoid": {
+              "variants": [],
+              "otherwise": {
+                "title": "Jump back",
+                "detail": "It is quicker than you.",
+                "icon": "1",
+                "success": {
+                  "result": "Its jaws snap shut on nothing.",
+                  "staggers": true
+                },
+                "roll": {
+                  "needs": 11,
+                  "failure": {
+                    "result": "You are too slow.",
+                    "takes": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "howl",
+          "text": "It lifts its head to howl.",
+          "damage": 2,
+          "hit": "It cuts the howl short and bites.",
+          "answers": {
+            "strike": {
+              "variants": [],
+              "otherwise": {
+                "title": "Strike while it howls",
+                "detail": "Its throat is wide open.",
+                "icon": "2",
+                "success": {
+                  "result": "The howl ends in a whimper.",
+                  "deals": 6
+                },
+                "roll": {
+                  "needs": 6,
+                  "failure": {
+                    "result": "It hears you coming.",
+                    "takes": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "staggered": {
+        "text": "It scrambles to find its feet.",
+        "answers": {
+          "avoid": {
+            "variants": [],
+            "otherwise": {
+              "title": "Put everything into it",
+              "detail": "A heavy blow, if it lands.",
+              "icon": "1",
+              "success": {
+                "result": "You feel the blow in your own teeth.",
+                "deals": 9
+              },
+              "roll": {
+                "needs": 8,
+                "failure": {
+                  "result": "You swing too wide."
+                }
+              }
+            }
+          },
+          "strike": {
+            "variants": [],
+            "otherwise": {
+              "title": "Take the easy hit",
+              "detail": "It cannot stop you.",
+              "icon": "2",
+              "success": {
+                "result": "A clean hit.",
+                "deals": 5
+              }
+            }
+          },
+          "trick": {
+            "variants": [],
+            "otherwise": {
+              "title": "Throw it your supper",
+              "detail": "It is only hungry.",
+              "icon": "3",
+              "success": {
+                "result": "It sniffs the bread, then you, then the bread.",
+                "ends": "win"
+              },
+              "roll": {
+                "needs": 13,
+                "failure": {
+                  "result": "It does not like rye."
+                }
+              }
+            }
+          },
+          "leave": {
+            "variants": [],
+            "otherwise": {
+              "title": "Slip away",
+              "detail": "No scar this time.",
+              "icon": "4",
+              "success": {
+                "result": "By the time it looks up, you are gone.",
+                "ends": "leave"
+              }
+            }
+          }
+        }
+      },
+      "win": {
+        "result": "The wolf limps into the fog. It will not hunt here again.",
+        "set": {
+          "wolfBeaten": 1
+        },
+        "goTo": "bridge",
+        "memory": "You drove off the wolf on the river path."
+      },
+      "death": {
+        "result": "The wolf is very old, and very patient. You are found in the spring."
+      }
+    },
+    "troll": {
+      "name": "Bridge Troll",
+      "description": "It is slow, strong and proud of its bridge. It always shows you what it will do next.",
+      "icon": "scene",
+      "picture": "picture",
+      "health": 22,
+      "answers": {
+        "avoid": {
+          "variants": [],
+          "otherwise": {
+            "title": "Dive between its legs",
+            "detail": "It cannot see down there.",
+            "icon": "1",
+            "success": {
+              "result": "You roll through. It turns to look for you, and trips.",
+              "deals": 2,
+              "staggers": true
+            },
+            "roll": {
+              "needs": 11,
+              "failure": {
+                "result": "You dive too late.",
+                "takes": 1
+              }
+            }
+          }
+        },
+        "strike": {
+          "variants": [],
+          "otherwise": {
+            "title": "Cut at its legs",
+            "detail": "It will hit back.",
+            "icon": "2",
+            "success": {
+              "result": "Your blade bites deep.",
+              "deals": 5,
+              "takes": 0.5
+            },
+            "roll": {
+              "needs": 11,
+              "failure": {
+                "result": "Your blade skids off the moss.",
+                "takes": 1
+              }
+            }
+          }
+        },
+        "trick": {
+          "variants": [
+            {
+              "when": {
+                "lantern": {
+                  "min": 1
+                }
+              },
+              "once": "lantern",
+              "title": "Throw burning oil",
+              "detail": "Works once. Trolls hate fire.",
+              "hover": "There is enough oil in the lantern for one good throw.",
+              "icon": "3",
+              "success": {
+                "result": "Fire runs down its chest.",
+                "deals": 7
+              },
+              "roll": {
+                "needs": 8,
+                "failure": {
+                  "result": "The oil lands in the river.",
+                  "takes": 0.5
+                }
+              }
+            }
+          ],
+          "otherwise": {
+            "title": "Throw mud in its eyes",
+            "detail": "Buys you a moment.",
+            "icon": "3",
+            "success": {
+              "result": "It paws at its face and hits its own knee.",
+              "deals": 2
+            },
+            "roll": {
+              "needs": 11,
+              "failure": {
+                "result": "It licks the mud off.",
+                "takes": 0.5
+              }
+            }
+          }
+        },
+        "leave": {
+          "variants": [],
+          "otherwise": {
+            "title": "Run for it",
+            "detail": "It leaves a scar. Costs 2 years.",
+            "hover": "You will get away, but not in one piece.",
+            "icon": "4",
+            "success": {
+              "result": "You run until your lungs burn. The scar never fades.",
+              "ends": "leave",
+              "years": 2,
+              "memory": "You ran from a fight."
+            }
+          }
+        }
+      },
+      "tells": [
+        {
+          "id": "overhead",
+          "text": "It heaves the club above its head.",
+          "damage": 6,
+          "hit": "The club catches your ribs."
+        },
+        {
+          "id": "stomp",
+          "text": "It lifts one enormous foot.",
+          "damage": 5,
+          "hit": "The foot comes down on you.",
+          "answers": {
+            "avoid": {
+              "variants": [],
+              "otherwise": {
+                "title": "Dive under the foot",
+                "detail": "That is where the foot is going.",
+                "icon": "1",
+                "success": {
+                  "result": "It steps on its own club and wobbles.",
+                  "deals": 2,
+                  "staggers": true
+                },
+                "roll": {
+                  "needs": 16,
+                  "failure": {
+                    "result": "You dive exactly where it wants you.",
+                    "takes": 1
+                  }
+                }
+              }
+            },
+            "strike": {
+              "variants": [],
+              "otherwise": {
+                "title": "Cut at the standing leg",
+                "detail": "All its weight is on it.",
+                "icon": "2",
+                "success": {
+                  "result": "It hops, howling.",
+                  "deals": 6
+                },
+                "roll": {
+                  "needs": 11,
+                  "failure": {
+                    "result": "Your blade skids off the moss.",
+                    "takes": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "grab",
+          "text": "It reaches for you with an open hand.",
+          "damage": 5,
+          "hit": "It squeezes, then drops you.",
+          "answers": {
+            "strike": {
+              "variants": [],
+              "otherwise": {
+                "title": "Cut at its fingers",
+                "detail": "They are as thick as your arm.",
+                "icon": "2",
+                "success": {
+                  "result": "Your blade bites deep.",
+                  "deals": 5,
+                  "takes": 0.5
+                },
+                "roll": {
+                  "needs": 11,
+                  "failure": {
+                    "result": "Your blade skids off the moss.",
+                    "takes": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "staggered": {
+        "text": "It staggers, one hand on the railing.",
+        "answers": {
+          "avoid": {
+            "variants": [],
+            "otherwise": {
+              "title": "Climb its back",
+              "detail": "Go for the neck.",
+              "icon": "1",
+              "success": {
+                "result": "You drive the blade in up to the hilt.",
+                "deals": 11
+              },
+              "roll": {
+                "needs": 11,
+                "failure": {
+                  "result": "The moss is wet, and you slide off."
+                }
+              }
+            }
+          },
+          "strike": {
+            "variants": [],
+            "otherwise": {
+              "title": "Strike again",
+              "detail": "A safe, solid hit.",
+              "icon": "2",
+              "success": {
+                "result": "It grunts.",
+                "deals": 6
+              }
+            }
+          },
+          "trick": {
+            "variants": [
+              {
+                "when": {
+                  "millerRing": {
+                    "min": 1
+                  }
+                },
+                "title": "Offer the miller's ring",
+                "detail": "It might respect that.",
+                "icon": "3",
+                "success": {
+                  "result": "It takes the ring between two fingers. \"PAID.\"",
+                  "ends": "win",
+                  "set": {
+                    "millerRing": 0
+                  }
+                }
+              }
+            ],
+            "otherwise": {
+              "title": "Offer it a toll",
+              "detail": "You have very little on you.",
+              "icon": "3",
+              "success": {
+                "result": "It looks at your coins, then at you. \"PAID,\" it says, and laughs.",
+                "ends": "win"
+              },
+              "roll": {
+                "needs": 18,
+                "failure": {
+                  "result": "\"NOT ENOUGH.\""
+                }
+              }
+            }
+          },
+          "leave": {
+            "variants": [],
+            "otherwise": {
+              "title": "Slip away",
+              "detail": "No scar this time.",
+              "icon": "4",
+              "success": {
+                "result": "By the time it looks up, you are gone.",
+                "ends": "leave"
+              }
+            }
+          }
+        }
+      },
+      "angry": {
+        "text": "The troll roars and tears the toll post out of the ground.",
+        "tells": [
+          {
+            "id": "post",
+            "text": "It swings the toll post like a scythe.",
+            "damage": 7,
+            "hit": "The post sweeps you off your feet."
+          },
+          {
+            "id": "charge",
+            "text": "It lowers its head and charges.",
+            "damage": 7,
+            "hit": "It runs straight over you.",
+            "answers": {
+              "avoid": {
+                "variants": [],
+                "otherwise": {
+                  "title": "Jump aside",
+                  "detail": "It cannot turn quickly.",
+                  "icon": "1",
+                  "success": {
+                    "result": "It charges past you and into the rail.",
+                    "deals": 2,
+                    "staggers": true
+                  },
+                  "roll": {
+                    "needs": 9,
+                    "failure": {
+                      "result": "Its shoulder is wider than you thought.",
+                      "takes": 1
+                    }
+                  }
+                }
+              },
+              "strike": {
+                "variants": [],
+                "otherwise": {
+                  "title": "Stand your ground",
+                  "detail": "Brave. Not clever.",
+                  "icon": "2",
+                  "success": {
+                    "result": "It runs onto your blade.",
+                    "deals": 8,
+                    "takes": 0.5
+                  },
+                  "roll": {
+                    "needs": 14,
+                    "failure": {
+                      "result": "It does not even slow down.",
+                      "takes": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "win": {
+        "result": "The troll lies down across the river and becomes a bridge again. Your family will never pay the toll.",
+        "set": {
+          "trollBeaten": 1
+        },
+        "memory": "You beat the troll. The bridge is open."
+      },
+      "death": {
+        "result": "The troll buries you beside the bridge, quite gently.",
+        "set": {
+          "trollKilledParent": 1
+        }
+      }
+    }
+  },
+  "heirlooms": [
+    {
+      "id": "notchedSword",
+      "name": "Notched sword",
+      "when": {
+        "trollKilledParent": {
+          "min": 1
+        }
+      },
+      "passedOn": "It was found under the bridge. It knows trolls now.",
+      "roll": 1
+    },
+    {
+      "id": "patchedCoat",
+      "name": "Patched coat",
+      "when": {},
+      "passedOn": "Somebody sewed another layer into it.",
+      "health": 3
+    },
+    {
+      "id": "luckyCoin",
+      "name": "Lucky coin",
+      "when": {},
+      "passedOn": "It was in your pocket all along.",
+      "roll": 1
+    }
+  ],
+  "layout": {
+    "outside": {
+      "x": 0,
+      "y": 0
+    },
+    "inside": {
+      "x": 320,
+      "y": 0
+    },
+    "wolf": {
+      "x": 0,
+      "y": 180
+    },
+    "bridge": {
+      "x": 0,
+      "y": 270
+    },
+    "troll": {
+      "x": 320,
+      "y": 270
+    },
+    "greywood": {
+      "x": 320,
+      "y": 360
+    },
+    "camp": {
+      "x": 0,
+      "y": 500
+    }
+  }
+}
